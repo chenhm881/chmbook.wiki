@@ -64,3 +64,10 @@ kubeadm join 172.17.0.3:6443 --token 47ma1l.y9obxam4vn91y8vt \
  `mkdir -p $HOME/.kube`
  `sudo cp -i /etc/kubernetes/admin.conf $HOME/.kube/config`
  `sudo chown $(id -u):$(id -g) $HOME/.kube/config`
+
+
+`kubectl apply -f https://raw.githubusercontent.com/coreos/flannel/master/Documentation/kube-flannel.yml`
+
+`kubectl describe nodes k8s-master  | grep Taints`
+
+`kubectl taint nodes k8s-master node-role.kubernetes.io/control-plane:NoSchedule-`
